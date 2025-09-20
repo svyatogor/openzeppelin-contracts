@@ -435,7 +435,7 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata, IERC721Enumerable 
     function _checkOnERC721Received(address from, address to, uint256 tokenId, bytes memory _data)
         private returns (bool)
     {
-        if (!to.isContract()) {
+        if (!Address.isContract(to)) {
             return true;
         }
         bytes memory returndata = to.functionCall(abi.encodeWithSelector(
